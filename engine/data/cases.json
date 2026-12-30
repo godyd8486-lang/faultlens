@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "query": "P-101 냉각수 펌프 흡입 스트레이너 차압이 올라가고 유량이 줄었습니다. 진동도 조금 있습니다.",
+      "equipment_id": "P-101",
+      "fault_id": "F-PUMP-STRAINER",
+      "permits": ["LOTO (에너지 차단·잠금·표찰)"],
+      "blocked": 1,
+      "verdict": "STOP_AND_HOLD",
+      "outcome": "confirmed",
+      "note": "스트레이너 청소 후 유량 회복"
+    },
+    {
+      "query": "M-204 전동기에서 윙윙 소리와 고주파 진동이 늘었고 베어링 온도가 78도까지 올라갑니다.",
+      "equipment_id": "M-204",
+      "fault_id": "F-MOTOR-BEAR",
+      "permits": ["LOTO (에너지 차단·잠금·표찰)", "정전 후 측정 (LOTO)"],
+      "blocked": 1,
+      "verdict": "STOP_AND_HOLD",
+      "outcome": "confirmed",
+      "note": "외륜 결함, 베어링 교체"
+    },
+    {
+      "query": "C-310 스크류 압축기 토출 공기에 오일이 섞여 나오고 오일 보충이 잦습니다.",
+      "equipment_id": "C-310",
+      "fault_id": "F-COMP-OIL",
+      "permits": ["LOTO (에너지 차단·잠금·표찰)"],
+      "blocked": 1,
+      "verdict": "STOP_AND_HOLD",
+      "outcome": "confirmed",
+      "note": "분리기 교체"
+    },
+    {
+      "query": "AHU-05 공조기 풍량이 줄고 필터 차압이 초기값의 두 배입니다.",
+      "equipment_id": "AHU-05",
+      "fault_id": "F-HVAC-FILTER",
+      "permits": [],
+      "blocked": 0,
+      "verdict": "PROCEED",
+      "outcome": "confirmed",
+      "note": "필터 교체"
+    },
+    {
+      "query": "PNL-02 배전반에서 특정 회로 누전차단기가 반복적으로 트립됩니다. 비가 온 뒤 심합니다.",
+      "equipment_id": "PNL-02",
+      "fault_id": "F-ELEC-ELCB",
+      "permits": ["활선작업 허가 또는 정전작업 계획"],
+      "blocked": 1,
+      "verdict": "STOP_AND_HOLD",
+      "outcome": "confirmed",
+      "note": "케이블 절연 열화"
+    },
+    {
+      "query": "B-401 보일러 점화 후 바로 소화되고 락아웃이 반복됩니다.",
+      "equipment_id": "B-401",
+      "fault_id": "F-BOILER-FLAME",
+      "permits": ["화기작업 허가 + 소화기·화재감시", "LOTO (에너지 차단·잠금·표찰)"],
+      "blocked": 1,
+      "verdict": "STOP_AND_HOLD",
+      "outcome": "wrong",
+      "note": "실제로는 연료 공급 압력 저하"
+    }
+  ]
+}

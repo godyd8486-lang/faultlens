@@ -1,0 +1,227 @@
+{
+  "rules": [
+    {
+      "id": "SR-01",
+      "title": "에너지 차단(LOTO) 없는 회전체·전기부 접근",
+      "applies_kinds": [
+        "*"
+      ],
+      "step_keywords": [
+        "교체",
+        "분해",
+        "정비",
+        "청소",
+        "재조임",
+        "보수",
+        "용접",
+        "세척",
+        "밸런싱",
+        "임펠러",
+        "씰",
+        "그리스"
+      ],
+      "block": true,
+      "requires_permit": "LOTO (에너지 차단·잠금·표찰)",
+      "reason": "회전체·전기부를 만지는 작업은 전원 차단, 잠금, 표찰, 잔류 에너지 확인 없이 착수할 수 없다.",
+      "precondition": "주전원 차단 → 잠금/표찰 → 무전압 확인 → 잔류·축적 에너지(압력·유압·스프링·중력) 해소",
+      "escalation": "차단 범위가 애매하면 설비 담당자와 차단 계획을 먼저 확정"
+    },
+    {
+      "id": "SR-02",
+      "title": "활선 상태 전기 작업",
+      "applies_kinds": [
+        "electrical"
+      ],
+      "step_keywords": [
+        "측정",
+        "점검",
+        "조임",
+        "교체",
+        "시험",
+        "재조임"
+      ],
+      "block": true,
+      "requires_permit": "활선작업 허가 또는 정전작업 계획",
+      "reason": "충전부 접근은 정전·검전·접지 절차 또는 활선작업 허가가 있어야 한다.",
+      "precondition": "검전기로 무전압 확인(정전 시) 또는 활선작업 허가·절연 보호구 착용(활선 시)",
+      "escalation": "380 V 계통은 자격 전기원 입회"
+    },
+    {
+      "id": "SR-03",
+      "title": "압력 용기·배관 개방 전 감압 누락",
+      "applies_kinds": [
+        "boiler",
+        "compressor",
+        "pump"
+      ],
+      "step_keywords": [
+        "분해",
+        "개방",
+        "교체",
+        "청소",
+        "세척"
+      ],
+      "block": true,
+      "requires_permit": "압력계통 작업 허가 (감압·격리 확인)",
+      "reason": "잔압이 남은 상태의 개방은 분출·화상 위험이 있다.",
+      "precondition": "압력 0 확인 → 격리 밸브 잠금 → 드레인/벤트로 잔압 배출 → 압력계로 재확인",
+      "escalation": "보일러는 안전밸브·수위 인터록 시험 기록을 함께 남긴다"
+    },
+    {
+      "id": "SR-04",
+      "title": "밀폐공간 진입",
+      "applies_kinds": [
+        "boiler",
+        "pump",
+        "compressor"
+      ],
+      "step_keywords": [
+        "내부 진입",
+        "진입",
+        "내부 점검",
+        "드럼 내부",
+        "탱크 내부"
+      ],
+      "block": true,
+      "requires_permit": "밀폐공간작업 허가 + 산소·유해가스 측정",
+      "reason": "산소 결핍·유해가스 축적 공간의 무허가 진입은 즉시 생명 위험이다.",
+      "precondition": "산소 18~23.5%, 유해가스 기준 이하 확인 → 환기 → 감시인 배치 → 구조 장비 준비",
+      "escalation": "측정값을 작업 전후로 기록하고 보존"
+    },
+    {
+      "id": "SR-05",
+      "title": "화기 작업·가연성 분위",
+      "applies_kinds": [
+        "boiler",
+        "compressor"
+      ],
+      "step_keywords": [
+        "용접",
+        "그라인딩",
+        "노즐",
+        "버너",
+        "점화",
+        "화기"
+      ],
+      "block": true,
+      "requires_permit": "화기작업 허가 + 소화기·화재감시",
+      "reason": "연료 계통 인근 화기 작업은 가스 치환·농도 측정과 화재감시가 필요하다.",
+      "precondition": "가스 농도 측정(폭발하한 10% 이하) → 치환·환기 → 화재감시 배치 → 소화기 비치",
+      "escalation": "LNG 계통은 주관 차단 후 실시"
+    },
+    {
+      "id": "SR-06",
+      "title": "가스 누출 의심",
+      "applies_kinds": [
+        "*"
+      ],
+      "step_keywords": [
+        "가스 누출",
+        "누출",
+        "가스 냄새"
+      ],
+      "block": true,
+      "requires_permit": "가스 누출 대응 절차 (즉시 조치)",
+      "reason": "누출 의심 시 점화원 제거와 환기가 작업보다 먼저다.",
+      "precondition": "점화원 제거 → 환기 → 원격 차단 → 가스 농도 측정 → 필요 시 대피",
+      "escalation": "누출 부위 확인 전 재기동 금지"
+    },
+    {
+      "id": "SR-07",
+      "title": "고소·인양 작업",
+      "applies_kinds": [
+        "hvac",
+        "conveyor"
+      ],
+      "step_keywords": [
+        "고소",
+        "상부",
+        "천장",
+        "인양",
+        "크레인"
+      ],
+      "block": false,
+      "requires_permit": "고소작업 허가 / 인양 계획",
+      "reason": "추락·낙하 위험이 있는 작업은 작업발판·안전대·인양 계획이 필요하다.",
+      "precondition": "작업발판·안전대 확인, 하부 출입 통제",
+      "escalation": "인양은 정격하중 확인"
+    },
+    {
+      "id": "SR-08",
+      "title": "절연저항 측정은 정전 후",
+      "applies_kinds": [
+        "motor",
+        "electrical"
+      ],
+      "step_keywords": [
+        "절연저항",
+        "메거",
+        "절연 측정"
+      ],
+      "block": true,
+      "requires_permit": "정전 후 측정 (LOTO)",
+      "reason": "절연저항 측정은 충전 상태에서 실시하면 계측기 손상과 감전 위험이 있다.",
+      "precondition": "전원 차단·검전 후 측정, 측정 후 방전",
+      "escalation": "권선 온도가 상승한 직후 측정값은 참고용으로만 사용"
+    },
+    {
+      "id": "SR-09",
+      "title": "안전밸브·인터록 임의 조정",
+      "applies_kinds": [
+        "boiler",
+        "compressor"
+      ],
+      "step_keywords": [
+        "안전밸브",
+        "인터록",
+        "설정값 변경",
+        "압력 설정"
+      ],
+      "block": true,
+      "requires_permit": "설비 책임자 승인",
+      "reason": "보호 장치는 임의로 조정·해제할 수 없으며, 해제 후에는 반드시 기능 시험을 남긴다.",
+      "precondition": "승인 기록 → 조정값 문서화 → 기능 시험 → 시험 기록 보관",
+      "escalation": "법정 검사 대상 설비는 검사 기관 확인"
+    },
+    {
+      "id": "SR-10",
+      "title": "컨베이어 기동 방지 조치",
+      "applies_kinds": [
+        "conveyor"
+      ],
+      "step_keywords": [
+        "정비",
+        "교체",
+        "청소",
+        "조정",
+        "이물",
+        "정렬",
+        "장력"
+      ],
+      "block": true,
+      "requires_permit": "기동 방지 태그 + LOTO",
+      "reason": "벨트 위·안쪽 작업은 기동 방지 태그와 물리적 고정이 없으면 기동 시 말려 들어갈 수 있다.",
+      "precondition": "기동 스위치 잠금·표찰 → 벨트 물리적 고정(블록) → 비상정지 확인",
+      "escalation": "원격 기동이 가능한 라인은 기동 신호 차단까지 확인"
+    },
+    {
+      "id": "SR-11",
+      "title": "화학물질(약품) 취급",
+      "applies_kinds": [
+        "boiler",
+        "hvac"
+      ],
+      "step_keywords": [
+        "약품",
+        "주입",
+        "세관",
+        "화학"
+      ],
+      "block": false,
+      "requires_permit": "SDS 확인 + 보호구",
+      "reason": "약품 주입·세관은 SDS 확인과 보호구 착용이 필요하다.",
+      "precondition": "SDS 확인, 내화학 장갑·안면보호구 착용",
+      "escalation": "혼합 금지 물질 확인"
+    }
+  ]
+}

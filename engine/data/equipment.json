@@ -1,0 +1,53 @@
+{
+  "equipment": [
+    {
+      "id": "P-101",
+      "name": "원심 냉각수 펌프 (Centrifugal cooling-water pump)",
+      "kind": "pump",
+      "spec": {"rated_kw": 45, "flow_m3h": 320, "head_m": 32, "speed_rpm": 1780, "bearing": "6312 C3", "seal": "mechanical, SiC/SiC"},
+      "parts": {"bearing_de": "6312 C3", "bearing_nde": "6312 C3", "seal": "M7N-45", "coupling": "ROTEX 38"}
+    },
+    {
+      "id": "M-204",
+      "name": "유도전동기 (Induction motor)",
+      "kind": "motor",
+      "spec": {"rated_kw": 75, "voltage_v": 380, "current_a": 139, "poles": 4, "speed_rpm": 1775, "insulation": "F"},
+      "parts": {"bearing_de": "6314 C3", "bearing_nde": "6314 C3", "grease": "Lithium EP2"}
+    },
+    {
+      "id": "C-310",
+      "name": "스크류 공기압축기 (Screw air compressor)",
+      "kind": "compressor",
+      "spec": {"rated_kw": 55, "bar": 8.0, "flow_m3min": 9.6, "oil": "ISO VG 46", "separator_life_h": 4000},
+      "parts": {"oil_filter": "OF-55", "air_filter": "AF-310", "separator": "OS-310", "belt": "SPB-2360"}
+    },
+    {
+      "id": "B-401",
+      "name": "증기보일러 (Steam boiler, 3 t/h)",
+      "kind": "boiler",
+      "spec": {"steam_th": 3.0, "pressure_bar": 7.0, "fuel": "LNG", "burner": "modulating, FGR"},
+      "parts": {"flame_sensor": "FS-7", "ignition_electrode": "IE-7", "safety_valve": "SV-7"}
+    },
+    {
+      "id": "AHU-05",
+      "name": "공조기 (Air handling unit)",
+      "kind": "hvac",
+      "spec": {"airflow_m3h": 24000, "filter": "MERV 13", "coil": "chilled water, 2-row", "fan_kw": 15},
+      "parts": {"filter": "F13-24", "belt": "A-63", "damper_actuator": "DA-24"}
+    },
+    {
+      "id": "CNV-07",
+      "name": "컨베이어 (Belt conveyor)",
+      "kind": "conveyor",
+      "spec": {"length_m": 42, "belt_width_mm": 800, "speed_ms": 1.2, "drive_kw": 11},
+      "parts": {"belt": "EP630/3", "idler": "ID-89", "gearbox": "GB-07"}
+    },
+    {
+      "id": "PNL-02",
+      "name": "배전반 (LV distribution panel, 380 V)",
+      "kind": "electrical",
+      "spec": {"voltage_v": 380, "main_breaker_a": 630, "circuits": 18, "protection": "MCCB + ELCB 300 mA"},
+      "parts": {"elcb": "EW-300", "contactor": "LC1-150", "fuse": "NH-250"}
+    }
+  ]
+}

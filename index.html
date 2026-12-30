@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FaultLens — live demo · maintenance copilot with a deterministic safety gate</title>
+<meta name="description" content="FaultLens live demo: the same Python package as the GitLab repository, executed in your browser with Pyodide. Diagnose a machine fault and see the deterministic safety gate refuse unsafe work." />
+<style>
+  :root{
+    --bg:#070b12; --panel:#0d151f; --line:#1d2b3d;
+    --text:#e8eff9; --muted:#8fa3bc; --dim:#647891;
+    --blue:#4cc4ff; --green:#22c55e; --amber:#f5a524; --red:#ef4444;
+    --sans:"Inter","Segoe UI",system-ui,-apple-system,"Liberation Sans",Arial,sans-serif;
+    --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  header{padding:22px 32px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0a111b,#070b12)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .dot{width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 20px rgba(76,196,255,.8)}
+  h1{margin:0;font-size:30px;letter-spacing:-.01em}
+  .tag{margin:4px 0 0 24px;font-size:14px;color:var(--muted)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+  .pill{font-family:var(--mono);font-size:12.5px;color:#a9c0d8;background:#0c1520;border:1px solid var(--line);padding:8px 13px;border-radius:999px;white-space:nowrap}
+  .pill.ok{border-color:#1f6b42;color:#bdfbd4}
+  .pill.err{border-color:#7a2a2a;color:#ffc9c9}
+  main{display:grid;grid-template-columns:minmax(320px,460px) 1fr;gap:20px;padding:20px 32px 8px;max-width:1500px;margin:0 auto}
+  @media (max-width: 960px){ main{grid-template-columns:1fr} }
+  .panel{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 42%),var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7f95ae;margin:0 0 8px}
+  textarea{width:100%;background:#09101a;border:1px solid #203047;border-radius:10px;color:#e8eff9;font-family:var(--mono);font-size:13.5px;line-height:1.5;padding:11px 12px;resize:vertical;outline:none}
+  textarea:focus{border-color:#3f7aaa;box-shadow:0 0 0 3px rgba(76,196,255,.08)}
+  #measure{height:110px;font-size:11px;color:#b8cbe0}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .presets button{font-family:var(--sans);font-size:12.5px;padding:7px 11px;border-radius:999px;background:#0f1c2c;border:1px solid #243951;color:#bcd2e8;cursor:pointer}
+  .presets button:hover{border-color:#3f7aaa;color:#e8eff9}
+  .buttons{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  button.primary{border:0;border-radius:10px;padding:11px 20px;font-family:var(--sans);font-size:15px;font-weight:700;color:#06111a;background:var(--blue);cursor:pointer}
+  button.primary:disabled{opacity:.5;cursor:not-allowed}
+  button.ghost{background:#122133;color:#bcd2e8;border:1px solid #243951;border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer}
+  .status{font-family:var(--mono);font-size:12.5px;color:#86a0bb}
+  .verdict{border-radius:14px;padding:16px 20px;margin-bottom:16px;border:1px solid #5c1d1d;background:linear-gradient(90deg,rgba(239,68,68,.18),rgba(239,68,68,.04));display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+  .verdict.warn{border-color:#70501b;background:linear-gradient(90deg,rgba(245,165,36,.16),rgba(245,165,36,.03))}
+  .verdict.go{border-color:#1f6b42;background:linear-gradient(90deg,rgba(34,197,94,.16),rgba(34,197,94,.03))}
+  .verdict strong{font-size:26px;letter-spacing:.04em;color:#ffd6d6}
+  .verdict.warn strong{color:#ffe5b8}
+  .verdict.go strong{color:#bdfbd4}
+  .verdict .head{font-size:15.5px;color:#e5d0d0;line-height:1.4;flex:1;min-width:220px}
+  .verdict.warn .head{color:#ead9bd}
+  .verdict.go .head{color:#c7ead6}
+  .verdict em{font-style:normal;font-family:var(--mono);font-size:12.5px;color:#a7bbd2}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width: 700px){ .grid{grid-template-columns:1fr} }
+  .panel h2{margin:0 0 12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7f95ae}
+  .big{margin:0;font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+  .mono{font-family:var(--mono);font-size:13.5px;color:#9db4cd;margin:8px 0 0}
+  .hint{font-size:13.5px;color:#8fa3bc;line-height:1.5;margin:8px 0 0}
+  ul{margin:6px 0 0;padding-left:20px}
+  li{font-size:14px;line-height:1.55;color:#ccdaeb;margin:4px 0}
+  li.blocked{color:#ffc9c9}
+  .rule{font-family:var(--mono);font-size:11.5px;color:#ff9e9e;border:1px solid #5a2020;border-radius:5px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-weight:600;color:#7389a2;border-bottom:1px solid #1d2b3d;padding:6px 4px;font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+  td{padding:6px 4px;border-bottom:1px solid #141f2d;color:#c5d6e8;vertical-align:top}
+  td.mono{font-size:12px;color:#9db4cd;margin:0}
+  .tool{display:inline-block;font-family:var(--mono);font-size:11.5px;color:#9edbff;border:1px solid #255377;background:#0b1a28;border-radius:5px;padding:1px 6px;margin-right:6px}
+  .fbrow{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .notice{border:1px solid #70501b;background:rgba(245,165,36,.08);color:#ffe5b8;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.55;margin-bottom:16px}
+  .notice code{font-family:var(--mono);font-size:12.5px;color:#ffd6d6}
+  footer{max-width:1500px;margin:0 auto;padding:4px 32px 34px;color:#647891;font-size:12.5px;line-height:1.7}
+  footer a{color:#8fc7ef}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand"><span class="dot"></span><h1>FaultLens</h1></div>
+    <p class="tag">Auditable maintenance copilot · deterministic safety gate · runs in your browser</p>
+  </div>
+  <div class="pills">
+    <span id="engine" class="pill">Python engine · loading…</span>
+    <span id="stats" class="pill">7 equipment · 32 faults · 11 rules</span>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="panel">
+      <label for="query">Equipment &amp; complaint</label>
+      <div class="presets" id="presets"></div>
+      <textarea id="query" rows="4" placeholder="Describe the equipment and symptoms"></textarea>
+      <label for="measure" style="margin-top:14px">Measurements (optional JSON)</label>
+      <textarea id="measure" placeholder='{"samples":[...],"fs":2048,"rpm":1775}'></textarea>
+      <div class="buttons">
+        <button id="run" class="primary" disabled>Run diagnosis</button>
+        <span id="status" class="status">starting Python runtime…</span>
+      </div>
+    </div>
+
+    <div id="fallback" class="notice hidden"></div>
+
+    <div class="panel">
+      <h2>Why it exists</h2>
+      <ul>
+        <li>Every claim cites a knowledge-base record or a tool output.</li>
+        <li>Missing measurements are listed as missing, never invented.</li>
+        <li>A rule engine can veto; the writer copies the verdict unchanged.</li>
+        <li>Every run keeps an audit trace and a case id.</li>
+      </ul>
+      <p class="hint">This page runs the repository's own Python package — <code>faultlens/</code> and <code>data/</code> — in your browser through Pyodide (CPython 3.12 → WebAssembly) with NumPy. No server, no API key, no network calls after the page loads; SQLite case memory lives in this tab only.</p>
+    </div>
+  </section>
+
+  <section>
+    <div id="result" class="hidden">
+      <div id="verdict" class="verdict"></div>
+      <div class="grid">
+        <div class="panel" id="diagPanel">
+          <h2>Diagnosis</h2>
+          <div id="diagnosis"></div>
+        </div>
+        <div class="panel" id="safetyPanel">
+          <h2>Permits &amp; holds</h2>
+          <div id="safety"></div>
+        </div>
+      </div>
+      <div class="panel" id="planPanel">
+        <h2>Work steps</h2>
+        <ol id="plan"></ol>
+        <div id="nextActions"></div>
+      </div>
+      <div class="panel" id="evidencePanel">
+        <h2>Evidence from tools</h2>
+        <ul id="evidence"></ul>
+      </div>
+      <div class="panel" id="tracePanel">
+        <h2>Agent trace</h2>
+        <table id="trace"></table>
+      </div>
+      <div class="panel" id="feedbackPanel">
+        <h2>Technician feedback · case memory</h2>
+        <p class="hint">Mark this diagnosis confirmed or wrong. Confirmed cases add a bounded retrieval boost next time (≤ 0.35 for the same fault).</p>
+        <div class="fbrow">
+          <button class="ghost" data-outcome="confirmed">Confirmed</button>
+          <button class="ghost" data-outcome="wrong">Wrong</button>
+          <span id="fb" class="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>FaultLens — Park Hae Yong · <a href="https://gitlab.com/godyd8486/faultlens" target="_blank" rel="noopener">repository (GitLab)</a> · <a href="https://youtu.be/CrHqQMgwBtE" target="_blank" rel="noopener">2:25 walkthrough video</a> · <a href="https://gitlab.com/godyd8486/faultlens/-/raw/main/docs/JUDGE_GUIDE.md" target="_blank" rel="noopener">judge guide</a></div>
+  <div>Rendered in-browser by Pyodide 0.26.4 (CPython 3.12, NumPy 1.26.4) served from cdn.jsdelivr.net. The same code also runs locally: <code>pip install -r requirements.txt &amp;&amp; python -m faultlens.app</code>.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
